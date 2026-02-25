@@ -6,7 +6,7 @@ Ce projet est un chatbot intelligent spécialisé dans le droit du travail tunis
 - Recherche sémantique dans le Code du Travail et les conventions collectives.
 - Génération de réponses contextuelles via le modèle Llama-3.3-70b (Groq).
 - Interface de chat intuitive sous Streamlit.
-- Support complet de l'encodage UTF-8 pour le français et l'arabe.
+- Mise à jour dynamique de la base de connaissances.
 
 ## Installation
 
@@ -14,7 +14,7 @@ Ce projet est un chatbot intelligent spécialisé dans le droit du travail tunis
    cd tunisian-legal-rag
 
 2. Installer les bibliothèques nécessaires :
-   pip install streamlit langchain-groq langchain-huggingface langchain-chroma python-dotenv sentence-transformers
+   pip install streamlit langchain-groq langchain-huggingface langchain-chroma python-dotenv sentence-transformers pypdf
 
 3. Configuration :
    Créer un fichier .env à la racine du projet et y ajouter votre clé API :
@@ -22,21 +22,19 @@ Ce projet est un chatbot intelligent spécialisé dans le droit du travail tunis
 
 ## Utilisation
 
-1. Préparation de la base de données (si nouveaux documents) :
-   python src/database.py
+1. Initialisation ou mise à jour de la base de données :
+   Si vous ajoutez de nouveaux PDF dans le dossier /data, lancez :
+   python src/update_db.py
 
 2. Lancement de l'application :
    python -m streamlit run src/app.py
 
 ## Structure des dossiers
-- src/app.py : Interface utilisateur.
-- src/engine.py : Moteur de recherche et de génération.
-- src/database.py : Script d'indexation des PDF.
-- data/ : Contient les sources législatives (PDF).
-- vector_db/ : Base de données vectorielle générée.
+- src/app.py : Interface utilisateur Streamlit.
+- src/engine.py : Logique RAG et connexion au LLM.
+- src/update_db.py : Script d'indexation et de mise à jour des PDF.
+- data/ : Dossier source pour les documents PDF.
+- vector_db/ : Base de données vectorielle locale.
 
 ## Clause de non-responsabilité
-Cet outil est un prototype expérimental. Les informations fournies ne constituent pas un avis juridique formel. Consultez toujours un professionnel du droit pour toute situation contractuelle réelle.
-👨‍💻 Author
-Ahmed Baccari
-2nd Year Computer Engineering Student
+Cet outil est un prototype expérimental à usage privé. Les informations fournies ne remplacent pas un avis juridique professionnel.
