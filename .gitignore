@@ -1,0 +1,15 @@
+# Variables d'environnement (Clés API)
+.env
+
+# Dossiers Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environnement virtuel
+venv/
+.venv/
+env/
+
+# Base de données (optionnel, selon tes besoins)
+vector_db/
